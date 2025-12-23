@@ -1,0 +1,38 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:create": "tsx scripts/createDatabase.ts",
+    "db:test": "tsx scripts/testConnection.ts",
+    "db:setup": "npm run db:create && npm run prisma:generate && npm run prisma:migrate",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:push": "prisma db push",
+    "prisma:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.2.0",
+    "@prisma/client": "^7.2.0",
+    "@prisma/config": "^7.2.0",
+    "cors": "latest",
+    "dotenv": "^16.6.1",
+    "express": "latest",
+    "mysql2": "latest",
+    "winston": "latest"
+  },
+  "devDependencies": {
+    "@types/cors": "latest",
+    "@types/express": "latest",
+    "@types/node": "latest",
+    "@types/winston": "latest",
+    "dotenv-cli": "^11.0.0",
+    "prisma": "^7.2.0",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
